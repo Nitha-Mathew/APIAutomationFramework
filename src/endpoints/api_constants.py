@@ -15,3 +15,4 @@ class API_constants:
 
     def patch_put_delete_url(self,booking_id):
         url="https://restful-booker.herokuapp.com/booking/" + str(booking_id)
+        return url

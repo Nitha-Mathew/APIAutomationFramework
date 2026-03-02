@@ -1,3 +1,5 @@
+import logging
+
 import pytest
 import allure
 from src.modules.wrapper.api_request_wrapper import *
@@ -5,6 +7,7 @@ from src.endpoints.api_constants import API_constants
 from src.utils.utils import Utils
 from src.modules.payload_manager.payload_manager import *
 from src.modules.verification.common_verification import *
+import logging
 
 class TestCreatebooking:
 
@@ -12,6 +15,8 @@ class TestCreatebooking:
     #@allure.title()
     #@allure.description()
     def test_create_booking_positive(self):
+        LOGGER=logging.getLogger(__name__)
+        LOGGER.info(" Test Started...")
         response=post_request(url=API_constants().create_booking_url(),
         auth=None,
         headers=Utils().common_headers_json(),

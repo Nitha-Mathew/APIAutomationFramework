@@ -3,7 +3,7 @@ import json
 
 def get_request(url,auth):
     response=requests.get(url=url, auth=auth)
-    return response.json()
+    return response
 
 def post_request(url,auth,headers,payload, in_json):
     post_response=requests.post(url=url,auth=auth, headers=headers, data=json.dumps(payload)) #encode python object(dict, list) to Json formatted string
@@ -17,8 +17,8 @@ def delete_request(url,auth,headers,in_json):
         return delete_response_data.json()
     return delete_response_data
 
-def put_request(url,auth,headers,in_json):
-    put_response_data=requests.delete(url=url, auth=auth, headers=headers)
+def put_request(url,auth, headers, payload, in_json):
+    put_response_data  = requests.put(url=url,auth=auth,headers=headers,data =json.dumps(payload))
     if in_json is True:
         return put_response_data.json()
     return put_response_data
